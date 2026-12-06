@@ -1,18 +1,52 @@
 package com.model;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
-@Table(name ="Book")
+@Table(name ="Books")
 public class Book {
 	@Id
-	int bookId;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	
+	@Column(name="book_id")
+	int bookId;
+	@Column(name="book_title", nullable = false,length = 150)
 	String title;
+	@Column(name="	author_name", length = 80)
 	String author;
 	double price;
+   String category;
+	public String getCategory() {
+		return category;
+	}
+	public void setCategory(String category) {
+		this.category = category;
+	}
+	@Column(name = "book_code", unique = true, length = 10)
+	String bookCode;
+	public Book() {
+		
+	}
+	public Book(String title, String author, String bookCode,
+            String category, double price) {
+
+    this.title = title;
+    this.author = author;
+    this.bookCode = bookCode;
+    this.category = category;
+    this.price = price;
+}
+	public String getBookCode() {
+		return bookCode;
+	}
+	public void setBookCode(String bookCode) {
+		this.bookCode = bookCode;
+	}
 	public int getBookId() {
 		return bookId;
 	}

@@ -12,7 +12,7 @@ public class FindBook {
 	FindBook (){
 		Session session = new HibernateUtil().getSession();
 		Transaction tr = session.beginTransaction();
-		Book book = session.find(Book.class, 193);
+		Book book = session.find(Book.class, 1);
 		if(book != null) {
 			
 			System.out.println(book.getTitle());

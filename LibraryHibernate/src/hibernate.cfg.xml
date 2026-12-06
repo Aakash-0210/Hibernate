@@ -19,7 +19,7 @@
         </property>
 
         <property name="hibernate.connection.password">
-           
+           aakash7654
         </property>
 
         <property name="hibernate.dialect">
@@ -39,6 +39,7 @@
         </property>
 
         <mapping class="com.model.Book"/>
+        <mapping class="com.model.Member"/>
 
     </session-factory>
 </hibernate-configuration>
