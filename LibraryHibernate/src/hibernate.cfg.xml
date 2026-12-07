@@ -40,6 +40,8 @@
 
         <mapping class="com.model.Book"/>
         <mapping class="com.model.Member"/>
+        <mapping class="com.main.LibraryCard"/>
+        <mapping class="com.model.Loan"/>
 
     </session-factory>
 </hibernate-configuration>

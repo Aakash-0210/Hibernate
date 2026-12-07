@@ -1,9 +1,14 @@
 package com.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.persistence.*;
 
+import com.main.LibraryCard;
+
 @Entity
-@Table(name = "members")
+@Table(name = "Members")
 public class Member {
 
     @Id
@@ -19,8 +24,39 @@ public class Member {
 
     @Column(name = "joined_year")
     private int joinedYear;
+   
+    @OneToOne(
+    	    cascade = CascadeType.ALL,
+    	    fetch = FetchType.LAZY
+    	)
+    @JoinColumn(name="cardId")
+    private LibraryCard lb;
+    
+    @OneToMany(mappedBy = "member")
+   private List<Loan> loan = new ArrayList<Loan>();
+    
 
-    public Member() {
+    public List<Loan> getLoan() {
+		return loan;
+	}
+
+	public void setLoan(List<Loan> loan) {
+		this.loan = loan;
+	}
+
+	public LibraryCard getLb() {
+		return lb;
+	}
+  
+	public void setLb(LibraryCard lb) {
+		this.lb = lb;
+	}
+
+	public void setMemberId(Integer memberId) {
+		this.memberId = memberId;
+	}
+
+	public Member() {
     }
 
     public Member(String fullName, String city, int joinedYear) {
